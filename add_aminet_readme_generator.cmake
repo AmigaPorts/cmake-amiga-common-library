@@ -30,8 +30,8 @@ function(add_aminet_readme_generator TARGET_NAME OUTPUT_NAME)
 		VERBATIM
 	)
 
-	add_custom_target(aminet_readme DEPENDS ${PROJECT_BINARY_DIR}/${OUTPUT_NAME})
-	add_dependencies(${TARGET_NAME} aminet_readme)
+	add_custom_target(${TARGET_NAME}_aminet_readme DEPENDS ${PROJECT_BINARY_DIR}/${OUTPUT_NAME})
+	add_dependencies(${TARGET_NAME} ${TARGET_NAME}_aminet_readme)
 
 	install(FILES ${PROJECT_BINARY_DIR}/${OUTPUT_NAME} DESTINATION docs)
 
