@@ -1,4 +1,4 @@
-# Copyright © 2023 Marlon Beijer <marlon@amigadev.com>
+# Copyright © 2023-2026 Marlon Beijer <marlon@amigadev.com>
 # https://github.com/mbeijer
 #
 # This Source Code Form is subject to the terms of the

@@ -1,4 +1,4 @@
-# Copyright © 2023-2025 Marlon Beijer <marlon@amigadev.com>
+# Copyright © 2023-2026 Marlon Beijer <marlon@amigadev.com>
 # https://github.com/mbeijer
 #
 # This Source Code Form is subject to the terms of the
@@ -11,3 +11,5 @@ include(add_project_info)
 include(add_aminet_readme_generator)
 include(sfdc)
 include(bin2h)
+include(extract_lha_file)
+include(check_rom)
