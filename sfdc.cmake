@@ -5,10 +5,16 @@
 # Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed
 # with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+# The library with the headers has the name of the SFD, or the one in a second argument.
 function(sfdc SFD_FILE)
 
     get_filename_component(LIB_NAME_FULL ${SFD_FILE} NAME_WLE)
     string(REGEX REPLACE "_lib$" "" LIB_NAME ${LIB_NAME_FULL})
+    if(ARGC GREATER 1)
+        set(HEADERS_TARGET ${ARGV1})
+    else()
+        set(HEADERS_TARGET ${LIB_NAME})
+    endif()
 
     # Create the necessary directories
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/clib)
@@ -48,12 +54,12 @@ function(sfdc SFD_FILE)
         VERBATIM
     )
 
-    add_library(${LIB_NAME} INTERFACE
+    add_library(${HEADERS_TARGET} INTERFACE
         ${CMAKE_CURRENT_BINARY_DIR}/include/clib/${LIB_NAME}_protos.h
         ${CMAKE_CURRENT_BINARY_DIR}/include/pragmas/${LIB_NAME}_pragmas.h
         ${CMAKE_CURRENT_BINARY_DIR}/include/proto/${LIB_NAME}.h
         ${CMAKE_CURRENT_BINARY_DIR}/include/inline/${LIB_NAME}.h
     )
-    target_include_directories(${LIB_NAME} INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
+    target_include_directories(${HEADERS_TARGET} INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
 
 endfunction(sfdc)
